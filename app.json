@@ -1,0 +1,44 @@
+{
+  "expo": {
+    "name": "ALAGA",
+    "slug": "alaga",
+    "version": "1.0.0",
+    "orientation": "portrait",
+    "scheme": "alaga",
+    "icon": "./assets/alaga-logo.png",
+    "userInterfaceStyle": "dark",
+    "newArchEnabled": true,
+    "splash": {
+      "image": "./assets/alaga-logo.png",
+      "resizeMode": "contain",
+      "backgroundColor": "#252C37"
+    },
+    "ios": {
+      "supportsTablet": true,
+      "bundleIdentifier": "com.alaga.app"
+    },
+    "android": {
+      "adaptiveIcon": {
+        "foregroundImage": "./assets/alaga-logo.png",
+        "backgroundColor": "#252C37"
+      },
+      "package": "com.alaga.app",
+      "versionCode": 1,
+      "edgeToEdgeEnabled": true
+    },
+    "plugins": [
+      "expo-router",
+      "expo-sqlite",
+      "expo-asset"
+    ],
+    "experiments": {
+      "typedRoutes": true
+    },
+    "extra": {
+      "router": {},
+      "eas": {
+        "projectId": "10c61244-63fa-42e1-b1ab-c8c76c645008"
+      }
+    }
+  }
+}
