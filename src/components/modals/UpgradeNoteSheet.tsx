@@ -219,10 +219,7 @@ export function UpgradeNoteSheet({
         </View>
 
         <View>
-          <FieldLabel
-            label="Details & Mechanic Notes"
-            hint="Specs, part numbers, shop quote"
-          />
+          <FieldLabel label="Details & Mechanic Notes" />
           <StyledInput
             value={details}
             onChangeText={setDetails}
@@ -232,7 +229,7 @@ export function UpgradeNoteSheet({
         </View>
 
         <View>
-          <FieldLabel label="Part Photo" hint="Optional · stored offline" />
+          <FieldLabel label="Part Photo" />
           {photoUri ? (
             <View style={styles.photoPreviewWrap}>
               <Image

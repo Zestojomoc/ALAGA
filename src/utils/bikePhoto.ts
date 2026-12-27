@@ -1,14 +1,21 @@
-import * as DocumentPicker from 'expo-document-picker';
 import * as FileSystem from 'expo-file-system';
+import * as ImagePicker from 'expo-image-picker';
 
 async function pickAndSavePhoto(
   folder: 'bike-photos' | 'upgrade-photos',
   prefix: string
 ): Promise<string | null> {
-  const result = await DocumentPicker.getDocumentAsync({
-    type: 'image/*',
-    copyToCacheDirectory: true,
-    multiple: false,
+  const permission = await ImagePicker.requestMediaLibraryPermissionsAsync();
+  if (!permission.granted) {
+    return null;
+  }
+
+  const isBikeAvatar = folder === 'bike-photos';
+  const result = await ImagePicker.launchImageLibraryAsync({
+    mediaTypes: ['images'],
+    allowsEditing: isBikeAvatar,
+    aspect: isBikeAvatar ? [1, 1] : undefined,
+    quality: 0.85,
   });
 
   if (result.canceled || !result.assets || result.assets.length === 0) {
@@ -29,7 +36,7 @@ async function pickAndSavePhoto(
       await FileSystem.makeDirectoryAsync(photosDir, { intermediates: true });
     }
 
-    const nameSource = asset.name || pickedUri;
+    const nameSource = asset.fileName || pickedUri;
     const extMatch = nameSource.match(/\.([a-zA-Z0-9]+)(?:\?|$)/);
     const ext = extMatch ? extMatch[1].toLowerCase() : 'jpg';
     const destUri = `${photosDir}${prefix}-${Date.now()}.${ext}`;

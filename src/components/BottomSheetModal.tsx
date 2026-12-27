@@ -62,7 +62,6 @@ export function BottomSheetModal({
                 borderTopWidth: StyleSheet.hairlineWidth,
                 shadowColor: colors.shadow,
                 maxHeight: `${maxHeightPercent}%`,
-                paddingBottom: Math.max(insets.bottom, SPACING.lg) + SPACING.md,
               },
             ]}
           >
@@ -116,7 +115,12 @@ export function BottomSheetModal({
               showsVerticalScrollIndicator={false}
               keyboardShouldPersistTaps="handled"
               keyboardDismissMode="on-drag"
-              contentContainerStyle={styles.content}
+              contentContainerStyle={[
+                styles.content,
+                {
+                  paddingBottom: Math.max(insets.bottom, 24) + SPACING.xxl,
+                },
+              ]}
             >
               {children}
             </ScrollView>
@@ -190,6 +194,5 @@ const styles = StyleSheet.create({
   content: {
     paddingHorizontal: SPACING.xl,
     paddingTop: SPACING.lg,
-    paddingBottom: SPACING.xl + 12,
   },
 });

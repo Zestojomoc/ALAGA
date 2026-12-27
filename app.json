@@ -5,7 +5,8 @@
     "version": "1.0.0",
     "orientation": "portrait",
     "scheme": "alaga",
-    "icon": "./assets/alaga-logo.png",
+    "backgroundColor": "#252C37",
+    "icon": "./assets/alaga-icon.png",
     "userInterfaceStyle": "dark",
     "newArchEnabled": true,
     "splash": {
@@ -18,9 +19,10 @@
       "bundleIdentifier": "com.alaga.app"
     },
     "android": {
+      "backgroundColor": "#252C37",
       "adaptiveIcon": {
-        "foregroundImage": "./assets/alaga-logo.png",
-        "backgroundColor": "#252C37"
+        "foregroundImage": "./assets/alaga-icon.png",
+        "backgroundColor": "#262D37"
       },
       "package": "com.alaga.app",
       "versionCode": 1,
@@ -29,7 +31,13 @@
     "plugins": [
       "expo-router",
       "expo-sqlite",
-      "expo-asset"
+      "expo-asset",
+      [
+        "expo-image-picker",
+        {
+          "photosPermission": "Allow ALAGA to access your photos to set motorcycle and part images."
+        }
+      ]
     ],
     "experiments": {
       "typedRoutes": true

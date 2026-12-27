@@ -190,20 +190,27 @@ export function TrackedPartRow({
               </Text>
             </View>
 
-            <Text
-              style={[
-                styles.trackedRemaining,
-                {
-                  color:
-                    item.status === 'good'
-                      ? colors.textSecondary
-                      : statusColor,
-                },
-              ]}
-              numberOfLines={1}
-            >
-              {formatCompactRemaining(item)}
-            </Text>
+            <View style={styles.trackedRight}>
+              <Text
+                style={[
+                  styles.trackedRemaining,
+                  {
+                    color:
+                      item.status === 'good'
+                        ? colors.textSecondary
+                        : statusColor,
+                  },
+                ]}
+                numberOfLines={1}
+              >
+                {formatCompactRemaining(item)}
+              </Text>
+              <Ionicons
+                name="chevron-forward"
+                size={15}
+                color={colors.textTertiary}
+              />
+            </View>
           </View>
 
           <View
@@ -275,6 +282,11 @@ const styles = StyleSheet.create({
     fontWeight: '700',
     letterSpacing: -0.2,
     flexShrink: 1,
+  },
+  trackedRight: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: 4,
   },
   trackedRemaining: {
     fontSize: 12,
